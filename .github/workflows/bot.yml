@@ -1,0 +1,82 @@
+name: Mandor Kas Bot
+
+on:
+  workflow_dispatch:          # tombol "Run workflow" (mulai manual)
+  schedule:
+    - cron: "17 */6 * * *"    # jaring pengaman: hidupkan lagi bila sempat mati
+
+concurrency:
+  group: mandor-kas-bot       # hanya satu bot yang boleh hidup
+  cancel-in-progress: false
+
+permissions:
+  contents: write             # bot memperbarui status.json
+  actions: write              # bot menyambung run berikutnya
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Pulihkan sesi (cache terbaru)
+        uses: actions/cache/restore@v4
+        with:
+          path: bot/.cache
+          key: bot-state-none
+          restore-keys: bot-state-
+
+      - name: Pasang dependensi
+        working-directory: bot
+        run: npm install --no-audit --no-fund
+
+      - name: Buka sesi terenkripsi
+        working-directory: bot
+        env:
+          SESSION_KEY: ${{ secrets.SESSION_KEY }}
+        run: node tools/state.js restore
+
+      - name: Jalankan bot (maks 5 jam 45 menit)
+        id: run
+        working-directory: bot
+        env:
+          SESSION_KEY: ${{ secrets.SESSION_KEY }}
+          ADMIN_NUMBERS: ${{ secrets.ADMIN_NUMBERS }}
+          ADMIN_PIN: ${{ secrets.ADMIN_PIN }}
+          PAIRING_NUMBER: ${{ secrets.PAIRING_NUMBER }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.ref_name }}
+        run: |
+          set +e
+          timeout -s TERM 345m node index.js
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Bot berhenti dengan kode $code"
+          exit 0
+
+      - name: Simpan sesi (terenkripsi)
+        if: always()
+        working-directory: bot
+        env:
+          SESSION_KEY: ${{ secrets.SESSION_KEY }}
+        run: node tools/state.js save
+
+      - name: Simpan cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bot/.cache
+          key: bot-state-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Sambung ke run berikutnya
+        if: ${{ steps.run.outputs.code == '0' || steps.run.outputs.code == '124' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run bot.yml --repo "${{ github.repository }}"
