@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Akhir XI DPIB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;400;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1012;--sf:#17181b;--sf2:#1d1f23;--ln:#26282d;--tx:#ececec;--mu:#8d939b;--ac:#d9a066;--ok:#5fc38f;--okb:#15281f;--no:#e0805e;--nob:#2a1a14;--wn:#e3c35f;--wnb:#2a2412;--side:230px}
+[data-theme=light]{--bg:#f4f4f2;--sf:#fff;--sf2:#f0f0ee;--ln:#e0e0dc;--tx:#17181b;--mu:#666c74;--ac:#a8641f;--ok:#1d7a4d;--okb:#e2f3ea;--no:#b4451f;--nob:#fbe9e1;--wn:#8a6d0b;--wnb:#f8f0cf}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;transition:background .3s,color .3s}
+h1,h2,h3{font-family:Sora,Figtree,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+section{scroll-margin-top:20px}
+
+/* side nav */
+.side{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:40;padding:26px 14px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(90deg,var(--bg) 70%,transparent);transition:transform .3s}
+.logo{font-family:Sora;font-weight:800;padding:0 12px 18px;font-size:.95rem;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border:0;border-left:2px solid transparent;background:none;text-align:left;color:var(--mu);border-radius:0 10px 10px 0;transition:.2s;width:100%}
+.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.nav:hover{color:var(--tx);background:var(--sf)}
+.nav:hover svg{transform:translateY(-3px) rotate(-8deg)}
+.nav.on{color:var(--tx);border-left-color:var(--ac);background:var(--sf)}
+.theme{margin-top:auto;border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:9px 12px;color:var(--mu);display:flex;gap:10px;align-items:center}
+.theme:hover{color:var(--tx)}
+.top,.scrim{display:none}
+main{margin-left:var(--side)}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#b9b4a8}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,16,18,.55),transparent 60%),linear-gradient(0deg,rgba(15,16,18,.7),transparent 45%)}
+.hero .t{position:absolute;left:clamp(24px,6vw,80px);bottom:12vh;color:#fff}
+.t small{display:block;letter-spacing:.28em;font-size:.72rem;opacity:.85;margin-bottom:14px}
+.t h1{font-size:clamp(2.6rem,8vw,5.8rem);line-height:.98;letter-spacing:-.02em;font-weight:800}
+.t h1 .l2{font-weight:200;display:block}
+.t h1 .ln{display:block;overflow:hidden}
+.t h1 .ln>span{display:block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.t p{margin-top:18px;font-size:1.05rem;opacity:0;animation:fd 1s 1.4s forwards}
+.t .cta{margin-top:26px;display:inline-flex;gap:10px;align-items:center;background:#fff;color:#111;border:0;padding:12px 22px;border-radius:999px;font-weight:600;opacity:0;animation:fd 1s 1.8s forwards;transition:transform .2s}
+.t .cta:hover{transform:translateY(-3px)}
+.t .cta svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;animation:bob 1.8s ease-in-out infinite}
+@keyframes up{to{transform:none}}
+@keyframes fd{to{opacity:1}}
+@keyframes bob{50%{transform:translateY(4px)}}
+.lit{opacity:0;animation:lit 1.6s 1.2s forwards}
+@keyframes lit{to{opacity:1}}
+.cloud{animation:drift 60s linear infinite}
+@keyframes drift{to{transform:translateX(260px)}}
+
+/* content */
+.wrap{max-width:900px;margin:0 auto;padding:72px 26px 20px}
+.wrap h2{font-size:clamp(1.6rem,3.5vw,2.1rem);letter-spacing:-.01em;font-weight:700}
+.sub{color:var(--mu);margin:4px 0 26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.c span{color:var(--mu);font-size:.85rem}.c b{display:block;font-family:Sora;font-size:1.35rem;margin-top:2px}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width 1.2s .2s}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.tools{display:flex;gap:10px;margin-bottom:12px}
+.tools input,.tools select{flex:1;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 14px}
+.row{display:grid;grid-template-columns:1fr 110px 60px 120px;gap:12px;padding:14px 20px;border-top:1px solid var(--ln);align-items:center}
+.row.h{border-top:0;color:var(--mu);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.row .r{text-align:right;font-variant-numeric:tabular-nums}
+.row b{font-weight:500}.row small{display:block;color:var(--mu);font-size:.85rem}
+.row.na .r{color:var(--mu)}
+.tot{background:var(--sf2);font-weight:700}
+.chip{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:middle;background:var(--wnb);color:var(--wn);font-weight:500}
+.chip.na{background:var(--sf2);color:var(--mu)}
+.note{margin-top:14px;font-size:.9rem;color:var(--mu)}.note b{color:var(--tx)}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.m{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;text-align:left;display:flex;gap:12px;align-items:center;transition:.25s}
+.m:hover{transform:translateY(-4px);border-color:var(--ac)}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--sf2);color:var(--ac);display:grid;place-items:center;font-family:Sora;font-weight:700}
+.m b{display:block;font-size:.92rem;font-weight:600;line-height:1.3}.m span{color:var(--mu);font-size:.85rem}
+.irow{display:grid;grid-template-columns:32px 1fr 200px 110px 120px;gap:12px;padding:12px 20px;border-top:1px solid var(--ln);align-items:center;font-size:.92rem}
+.irow[data-i]{cursor:pointer;transition:background .2s}.irow[data-i]:hover{background:var(--sf2)}
+.irow small{display:block;color:var(--mu);font-size:.8rem;margin-top:2px}
+.mb{display:block;height:5px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:6px}.mb i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.irow.h{border-top:0;color:var(--mu);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.bd{display:inline-block;padding:3px 11px;border-radius:99px;font-size:.78rem;font-weight:600}
+.bd.wt{background:var(--wnb);color:var(--wn)}.bd.ok{background:var(--okb);color:var(--ok)}.bd.no{background:var(--nob);color:var(--no)}
+.pay{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+.pb{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.nom{margin-bottom:12px}.fl{display:block;font-size:.85rem;color:var(--mu);margin:12px 0 6px}
+.fi{width:100%;background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px}
+.hint{color:var(--mu);font-size:.82rem;margin-top:10px}
+.sum{display:flex;justify-content:space-between;font-weight:700;padding:8px 2px}
+.btn{width:100%;border:0;border-radius:12px;padding:13px;font-weight:600;background:var(--tx);color:var(--bg);margin-top:8px;transition:.2s;display:block;text-align:center;text-decoration:none}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.alt{background:var(--sf2);color:var(--tx);border:1px solid var(--ln)}
+/* bayar iuran */
+.how{list-style:none;padding:0;display:grid;gap:16px;counter-reset:s}
+.how li{display:flex;gap:12px;align-items:flex-start;color:var(--mu);font-size:.9rem}
+.how li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--sf2);color:var(--ac);border:1px solid var(--ln);display:grid;place-items:center;font-family:Sora;font-weight:700;font-size:.82rem}
+.how b{display:block;color:var(--tx);font-weight:600}
+.stp{display:flex;align-items:center;gap:10px;font-weight:600;margin:20px 0 8px}.stp:first-child{margin-top:0}
+.stp em{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;font-size:.78rem;font-family:Sora;font-weight:700}
+.nbs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.nb{background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:12px 8px;font-weight:600;text-align:center;transition:.2s}
+.nb small{display:block;font-weight:400;color:var(--mu);font-size:.74rem;margin-top:1px}
+.nb:hover:not(:disabled){border-color:var(--ac);transform:translateY(-2px)}
+.nb.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,var(--sf2))}
+.nb:disabled{opacity:.35;cursor:not-allowed}
+.prev{white-space:pre-wrap;word-break:break-word;font:.8rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sf2);border:1px dashed var(--ln);border-radius:12px;padding:10px 12px;color:var(--mu);margin-top:14px}
+.err{color:var(--no)}
+.bot{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.82rem;color:var(--mu)}
+.bot i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 4px var(--okb)}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:50px 20px 40px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:80;padding:18px}
+.modal.on{display:grid}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:24px;width:100%;max-width:440px;max-height:90vh;overflow:auto;animation:pop .3s cubic-bezier(.2,.9,.3,1.3)}
+.card h3{margin-bottom:8px}.card ol{padding-left:20px;margin:10px 0;color:var(--mu)}.card img{width:100%;border-radius:12px}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(14px)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--tx);color:var(--bg);padding:11px 20px;border-radius:99px;z-index:90;transition:transform .35s;max-width:90vw}
+.toast.on{transform:translate(-50%,0)}
+
+@media(max-width:860px){
+  .side{transform:translateX(-100%);width:250px;background:var(--bg);border-right:1px solid var(--ln)}
+  .side.open{transform:none}
+  main{margin-left:0}
+  .top{display:flex;position:fixed;top:12px;left:12px;z-index:35;width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);align-items:center;justify-content:center}
+  .top svg{width:22px;height:22px;stroke:var(--tx);fill:none;stroke-width:2}
+  .scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:38}
+  .pay{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr 70px;grid-template-areas:"n t" "p p";gap:4px 12px}
+  .row.h{display:none}
+  .row>:nth-child(1){grid-area:n}.row>:nth-child(4){grid-area:t}
+  .row>:nth-child(2),.row>:nth-child(3){display:none}
+  .row .mob{display:block!important}
+  .irow{grid-template-columns:1fr auto;grid-template-areas:"n s" "a d"}
+  .irow.h{display:none}
+  .irow>:nth-child(1){display:none}.irow>:nth-child(2){grid-area:n;font-weight:600}.irow>:nth-child(3){grid-area:a;color:var(--mu)}.irow>:nth-child(4){grid-area:s;justify-self:end}.irow>:nth-child(5){grid-area:d;justify-self:end;color:var(--mu)}
+}
+.row .mob{display:none;grid-area:p;color:var(--mu);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button class="top" id="burger" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="side">
+  <div class="logo">XI DPIB</div>
+  <nav id="nav"></nav>
+  <button class="theme" id="theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span>Tema terang</span></button>
+</aside>
+
+<main>
+<section id="beranda" class="hero">
+  <svg class="bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9aa6"/><stop offset=".65" stop-color="#d8d2c4"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d4c5c"/><stop offset="1" stop-color="#1f2a36"/></linearGradient>
+      <linearGradient id="wm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#e9a95a"/></linearGradient>
+    </defs>
+    <rect width="1200" height="700" fill="url(#sky)"/>
+    <g class="cloud" opacity=".5" fill="#fff"><ellipse cx="200" cy="120" rx="150" ry="16"/><ellipse cx="260" cy="104" rx="90" ry="12"/><ellipse cx="760" cy="170" rx="130" ry="13"/></g>
+    <rect y="560" width="1200" height="140" fill="#9f9a8e"/><rect y="560" width="1200" height="6" fill="#86817a"/>
+    <!-- rumah -->
+    <rect x="560" y="120" width="560" height="180" fill="#e9e6df"/>
+    <rect x="540" y="104" width="600" height="20" fill="#f7f5f0"/>
+    <rect x="610" y="160" width="230" height="110" fill="url(#gl)"/>
+    <path d="M687 160v110M763 160v110" stroke="#cfcac0" stroke-width="5"/>
+    <rect x="890" y="160" width="190" height="110" fill="url(#gl)"/>
+    <rect x="330" y="300" width="760" height="260" fill="#f2f0ea"/>
+    <rect x="310" y="290" width="800" height="16" fill="#fff"/>
+    <rect x="330" y="340" width="190" height="220" fill="#b9946a"/>
+    <path d="M330 372h190M330 404h190M330 436h190M330 468h190M330 500h190M330 532h190" stroke="#9c7b53" stroke-width="3"/>
+    <rect x="570" y="340" width="360" height="220" fill="url(#gl)"/>
+    <path d="M660 340v220M750 340v220M840 340v220" stroke="#cfcac0" stroke-width="5"/>
+    <rect class="lit" x="570" y="340" width="90" height="220" fill="url(#wm)" opacity=".85"/>
+    <rect class="lit" x="750" y="340" width="90" height="220" fill="url(#wm)" opacity=".55"/>
+    <rect x="970" y="350" width="90" height="210" fill="#2b3239"/><rect x="982" y="440" width="6" height="40" rx="3" fill="#d9a066"/>
+    <rect x="250" y="440" width="12" height="120" fill="#5b4a37"/><ellipse cx="256" cy="420" rx="70" ry="62" fill="#5f7f68"/><ellipse cx="290" cy="450" rx="44" ry="38" fill="#4f6e58"/>
+    <rect x="1150" y="470" width="9" height="90" fill="#5b4a37"/><ellipse cx="1154" cy="450" rx="50" ry="46" fill="#5f7f68"/>
+  </svg>
+  <div class="shade"></div>
+  <div class="t">
+    <small>KEGIATAN KELAS</small>
+    <h1 aria-label="Tugas Akhir XI DPIB"><span class="ln"><span id="j1" style="animation-delay:.2s"></span></span><span class="ln l2"><span id="j2" style="animation-delay:.5s"></span></span></h1>
+    <p id="tag"></p>
+    <button class="cta" data-go="rab">Lihat RAB <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+</section>
+
+<section id="rab"><div class="wrap">
+  <h2>RAB Maket</h2><p class="sub">Rencana Anggaran Biaya.</p>
+  <div class="cards">
+    <div class="c"><span>Estimasi biaya (item terisi)</span><b id="cTot"></b></div>
+    <div class="c"><span>Jumlah material</span><b id="cN"></b></div>
+    <div class="c"><span>Belum ditentukan</span><b id="cNa"></b></div>
+  </div>
+  <div class="tools"><input id="q" type="search" placeholder="Cari material..." aria-label="Cari material"></div>
+  <div class="box" id="rabBox"></div>
+  <p class="note" id="note"></p>
+</div></section>
+
+<section id="anggota"><div class="wrap">
+  <h2>Anggota dan jobdesk</h2><p class="sub">Ketuk kartu untuk melihat detail.</p>
+  <div class="mem" id="mem"></div>
+</div></section>
+
+<section id="iuran"><div class="wrap">
+  <h2>Status Iuran</h2><p class="sub" id="iSub"></p>
+  <div class="cards">
+    <div class="c"><span>Terkumpul</span><b id="iK"></b><div class="bar"><i id="iBar"></i></div></div>
+    <div class="c"><span>Belum terbayar</span><b id="iB"></b></div>
+    <div class="c"><span>Target iuran</span><b id="iT"></b></div>
+  </div>
+  <div class="tools"><select id="fil" aria-label="Filter status"><option value="">Semua status</option><option>Lunas</option><option>Dicicil</option><option>Belum bayar</option></select></div>
+  <div class="box" id="iBox"></div>
+  <p class="note" id="iNote"></p>
+</div></section>
+
+<section id="bayar"><div class="wrap">
+  <h2>Bayar Iuran</h2><p class="sub">Pilih nama dan nominal, lanjut ke WhatsApp, dan bot yang mengurus QRIS-nya.</p>
+  <div class="pay">
+    <div class="pb">
+      <h3 style="font-size:1rem;margin-bottom:16px">Cara kerjanya</h3>
+      <ol class="how">
+        <li><div><b>Pilih nama &amp; nominal</b>Boleh dicicil. Nominal sendiri mulai <span id="minTxt">Rp5.000</span>.</div></li>
+        <li><div><b>Kirim pesan ke bot WhatsApp</b>Isi pesannya sudah otomatis, tinggal tekan kirim.</div></li>
+        <li><div><b>Bayar lewat QRIS</b>Nominal pilihan: QRIS dikirim bot langsung. Nominal sendiri: tunggu <span id="waitTxt">10 menit hingga 1 jam</span> sampai admin mengirim QRIS-nya.</div></li>
+        <li><div><b>Kirim screenshot bukti bayar</b>Di chat WhatsApp yang sama.</div></li>
+        <li><div><b>Status berubah otomatis</b>Setelah admin mengecek, tabel Status Iuran ikut diperbarui.</div></li>
+      </ol>
+      <p class="bot"><i></i><span id="botTxt">Bot WhatsApp iuran</span></p>
+    </div>
+    <div class="pb">
+      <label class="stp" for="nm"><em>1</em>Pilih nama</label>
+      <select id="nm" class="fi"></select>
+      <p class="hint" id="sisaTxt"></p>
+      <div class="stp"><em>2</em>Pilih nominal iuran</div>
+      <div class="nbs" id="nbs"></div>
+      <div id="manBox" hidden>
+        <label class="fl" for="manIn">Nominal yang ingin dibayar</label>
+        <input id="manIn" class="fi" type="text" inputmode="numeric" autocomplete="off" placeholder="contoh: 25000">
+      </div>
+      <div class="stp"><em>3</em>Lanjut ke WhatsApp</div>
+      <div class="prev" id="prev" hidden></div>
+      <button class="btn" id="pB" disabled>Lanjut ke WhatsApp</button>
+      <button class="btn alt" id="cp" hidden>Salin pesan</button>
+      <p class="hint" id="hintP">Pilih nama dan nominal dulu.</p>
+    </div>
+  </div>
+</div></section>
+<footer id="foot"></footer>
+</main>
+
+<div class="modal" id="modal"><div class="card" id="card"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   FILE INI SATU-SATUNYA YANG PERLU DIEDIT untuk memperbarui website.
+   Edit di GitHub (ikon pensil) -> Commit -> website ikut berubah.
+   Aturan: jangan hapus tanda kutip, koma, atau kurung { }.
+   Isi yang belum pasti: tulis  null  (tanpa kutip).
+   ============================================================ */
+const DATA = {
+  judul1: "TUGAS AKHIR",
+  judul2: "XI DPIB",
+  tagline: "Rancangan Maket & Transparansi Iuran",
+  terakhirDiperbarui: "5 Desember 2026",
+
+  /* ---------- RAB MAKET ---------- */
+  rab: {
+    // jumlah/harga = null  -> tampil "Belum ditentukan" dan tidak masuk total
+    // label (opsional): "Opsional", "Perlu verifikasi", dst.
+    items: [
+      { nama: "Polyfoam",            ket: "Polyfoam untuk jaga-jaga jumlah 2",           harga: 270000, jumlah: 2 },
+      { nama: "Lem",                 ket: "Lem fox putih",                               harga: 45000,  jumlah: 1 },
+      { nama: "Cutter / peralatan",  ket: "Untuk anggaran peralatan Rp10.000 – Rp150.000",     harga: 150000, jumlah: 1 },
+      { nama: "Miniatur genting",    ket: "Rp15.000 × 10",                               harga: 15000,  jumlah: 10 },
+      { nama: "Stick",               ket: "Butuh sekitar 2–3",                           harga: 10000,  jumlah: 3 },
+      { nama: "Lampu kecil",         ket: "Rp9.000 × jumlah (qty belum ditentukan)",     harga: 9000,   jumlah: null },
+      { nama: "Baterai",             ket: "",                                            harga: 20000,  jumlah: 1 },
+      { nama: "Kabel",               ket: "Kabel kecil untuk miniatur rumah",            harga: 20000,  jumlah: 1 },
+      { nama: "Kaca",                ket: "Bingkai rumah maket",                         harga: null,   jumlah: null },
+      { nama: "Kayu",                ket: "Untuk membuat tempat maket",                  harga: null,   jumlah: null },
+      { nama: "Miniatur rumput sintetis", ket: "Rp5.000 × 4",                            harga: 5000,   jumlah: 4 },
+      { nama: "Miniatur pohon",      ket: "Rp4.000 × 5",                                 harga: 4000,   jumlah: 5,  label: "Perlu verifikasi" },
+      { nama: "Jendela Miniatur",    ket: "Rp5.000 × 10",                                harga: 5000,   jumlah: 10, label: "Opsional" },
+      { nama: "Triplex tebal",       ket: "Tebal 5–8 mm",                                harga: 267000, jumlah: 1 },
+      { nama: "Lem tembak",          ket: "Rp1.000 / pcs (qty belum ditentukan)",        harga: 1000,   jumlah: null },
+      { nama: "Pilox",               ket: "2 buah",                                      harga: 20000,  jumlah: 2 }
+    ],
+    catatan: "Daftar material dan harga pada RAB ini akan diperbarui secara berkala, baik penambahan atau pengurangan material maupun perubahan harga."
+  },
+
+  /* ---------- ANGGOTA, JOBDESK & IURAN ---------- */
+  // iuran = target per orang. Status (Lunas / Dicicil / Belum bayar) dihitung OTOMATIS dari status.json
+  // yang diperbarui bot. Nama di sini harus sama persis dengan nama di status.json.
+  anggota: [
+    { nama: "AHMAD NAFIDZ CHAIDAR",             jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "ALFAIRUZ MAULANA ZOHIR",           jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "ANGELENA DELI SAPUTRI",            jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "ARYA SATYA AURA ISLAMI",           jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "CARL AZAN RAHMADANI",              jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "DAVA AULIARISMANANDA",             jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "DIAZ AKHSAN PUTRA",                jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "DIMAS AJI NUGROHO",                jobdesk: "Belum diisi", iuran: 180000 },
+    { nama: "DIMAS BANYU AJI",                  jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "MUHAMAD ASSROFUL ANAM",            jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "MUHAMAD RADITIYA ILHAM SETIYAWAN", jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "RAFAEL IBRAHIM ARIANDO",           jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "RAFLI ADITIYA FAHREZA",            jobdesk: "Belum diisi", iuran: 200000 },
+    { nama: "SULTAN RAMDHANI PUTRA",            jobdesk: "Belum diisi", iuran: 200000 }
+  ],
+
+  /* ---------- PEMBAYARAN ---------- */
+  pembayaran: {
+    atasNama: "KAS XI DPIB",
+    botWhatsapp: "6282124912248",                  // <-- ISI nomor WhatsApp BOT (WA kedua), format 62..., tanpa + dan spasi
+    bendahara: "6282224313697",       // nomor bendahara (cadangan bila bot sedang mati)
+    nominalPilihan: [10000, 50000, 100000, 200000],
+    minManual: 5000,
+    waitText: "10 menit hingga 1 jam",
+    repo: "uziokalama23/Tugas-AkhirDPIB", // dipakai untuk membaca status.json terbaru (kosongkan bila repo privat)
+    branch: "main",
+    statusFile: "status.json"
+  }
+};
+
+</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tgl=t=>t?new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"-";
+const ic={beranda:'<path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/>',rab:'<path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/>',anggota:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 010 7M18 14c2.2.6 3.5 2.5 3.5 6"/>',iuran:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',bayar:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v6h-3"/>'};
+const menu=[["beranda","Beranda"],["rab","RAB Maket"],["anggota","Anggota"],["iuran","Status Iuran"],["bayar","Bayar Iuran"]];
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)}
+function modal(h){$("#card").innerHTML=h+'<button class="btn alt" id="mx">Tutup</button>';$("#modal").classList.add("on");$("#mx").onclick=()=>$("#modal").classList.remove("on")}
+$("#modal").onclick=e=>{if(e.target.id==="modal")e.target.classList.remove("on")};
+function side(o){$("#side").classList.toggle("open",o);$("#scrim").classList.toggle("on",o)}
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("#modal").classList.remove("on");side(false)}});
+$("#burger").onclick=()=>side(true);$("#scrim").onclick=()=>side(false);
+
+/* nav */
+$("#nav").innerHTML=menu.map(([k,l])=>`<button class="nav" data-go="${k}"><svg viewBox="0 0 24 24">${ic[k]}</svg>${l}</button>`).join("");
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){$("#"+g.dataset.go).scrollIntoView({behavior:"smooth"});side(false)}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$(".nav").forEach(n=>n.classList.toggle("on",n.dataset.go===e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+menu.forEach(([k])=>io.observe($("#"+k)));
+
+/* theme */
+let cur="dark";try{cur=localStorage.getItem("th")||"dark"}catch(e){}
+function setTh(t){cur=t;document.documentElement.dataset.theme=t;$("#theme span").textContent=t==="dark"?"Tema terang":"Tema gelap";try{localStorage.setItem("th",t)}catch(e){}}
+$("#theme").onclick=()=>setTh(cur==="dark"?"light":"dark");setTh(cur);
+
+/* hero */
+document.title=DATA.judul1+" "+DATA.judul2;
+$("#j1").textContent=DATA.judul1;$("#j2").textContent=DATA.judul2;$("#tag").textContent=DATA.tagline;
+$("#foot").textContent="Diperbarui "+DATA.terakhirDiperbarui+" · Data transparan dan dapat diperiksa semua anggota.";
+
+/* RAB */
+const R=DATA.rab.items, ok=i=>i.harga!=null&&i.jumlah!=null, sub=i=>ok(i)?i.harga*i.jumlah:null;
+const total=R.reduce((a,i)=>a+(sub(i)||0),0), na=R.filter(i=>!ok(i)).length;
+$("#cTot").textContent=rp(total);$("#cN").textContent=R.length+" item";$("#cNa").textContent=na+" item";
+$("#note").innerHTML="<b>Catatan:</b> "+esc(DATA.rab.catatan);
+function drawRab(f=""){
+  const rows=R.filter(i=>(i.nama+i.ket).toLowerCase().includes(f.toLowerCase()));
+  $("#rabBox").innerHTML='<div class="row h"><span>Material</span><span class="r">Harga</span><span class="r">Qty</span><span class="r">Jumlah</span></div>'+
+  (rows.map(i=>`<div class="row ${ok(i)?"":"na"}"><div><b>${esc(i.nama)}</b>${i.label?`<span class="chip">${esc(i.label)}</span>`:""}${ok(i)?"":'<span class="chip na">Belum ditentukan</span>'}${i.ket?`<small>${esc(i.ket)}</small>`:""}</div><span class="r">${i.harga!=null?rp(i.harga):"-"}</span><span class="r">${i.jumlah??"?"}</span><span class="r">${ok(i)?rp(sub(i)):"-"}</span><span class="mob">${i.harga!=null?rp(i.harga):"-"} × ${i.jumlah??"?"}</span></div>`).join("")||'<div class="row"><span>Material tidak ditemukan.</span></div>')+
+  `<div class="row tot"><span>TOTAL (item yang sudah terisi)</span><span></span><span></span><span class="r">${rp(total)}</span></div>`;
+}
+drawRab();$("#q").oninput=e=>drawRab(e.target.value);
+
+/* anggota & iuran */
+const A=DATA.anggota, ini=n=>n.trim()[0]||"?", P=DATA.pembayaran;
+const NOM=P.nominalPilihan||[10000,50000,100000,200000], MIN=P.minManual||5000;
+const key=n=>String(n).trim().toUpperCase().replace(/\s+/g," ");
+const bdc=s=>s==="Lunas"?"ok":s==="Dicicil"?"wt":"no";
+let S={},upd="",filt="",pick=null;
+const nm=$("#nm"),nbs=$("#nbs"),manBox=$("#manBox"),manIn=$("#manIn"),prev=$("#prev"),pB=$("#pB"),cp=$("#cp"),hintP=$("#hintP");
+
+function hitung(){A.forEach(a=>{
+  const s=S[key(a.nama)]||{};
+  a.target=s.iuran??a.iuran; a.bayar=s.bayar||[];
+  a.terbayar=a.bayar.reduce((x,p)=>x+(p.jumlah||0),0);
+  a.sisa=Math.max(0,a.target-a.terbayar);
+  a.status=a.sisa===0&&a.target>0?"Lunas":a.terbayar>0?"Dicicil":"Belum bayar";
+  a.tanggal=a.bayar.length?a.bayar[a.bayar.length-1].tanggal:"";
+  a.pct=a.target?Math.min(100,Math.round(a.terbayar/a.target*100)):0;
+})}
+
+const bar=$("#iBar");let seen=false,pct=0;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){seen=true;bar.style.width=pct+"%";o.disconnect()}}).observe(bar);
+
+function renderAll(){
+  hitung();
+  $("#mem").innerHTML=A.map((a,i)=>`<button class="m" data-i="${i}"><div class="av">${esc(ini(a.nama))}</div><div><b>${esc(a.nama)}</b><span>${esc(a.jobdesk)}</span></div></button>`).join("");
+  const kum=A.reduce((s,a)=>s+Math.min(a.terbayar,a.target),0), tgt=A.reduce((s,a)=>s+a.target,0);
+  const lunas=A.filter(a=>a.status==="Lunas").length, cicil=A.filter(a=>a.status==="Dicicil").length;
+  $("#iSub").textContent=lunas+" dari "+A.length+" anggota sudah lunas"+(cicil?" · "+cicil+" sedang mencicil":"")+".";
+  $("#iK").textContent=rp(kum);$("#iB").textContent=rp(tgt-kum);$("#iT").textContent=rp(tgt);
+  pct=tgt?kum/tgt*100:0;if(seen)bar.style.width=pct+"%";
+  $("#iBox").innerHTML='<div class="irow h"><span>#</span><span>Nama</span><span>Iuran</span><span>Status</span><span>Terakhir bayar</span></div>'+
+    A.map((a,i)=>[a,i]).filter(([a])=>!filt||a.status===filt).map(([a,i])=>`<div class="irow" data-i="${i}" role="button" tabindex="0"><span>${i+1}</span><span>${esc(a.nama)}</span><span><b>${rp(a.target)}</b>${a.terbayar>0&&a.sisa>0?`<small>Terbayar ${rp(a.terbayar)} · Sisa ${rp(a.sisa)}</small>`:""}${a.terbayar>0?`<span class="mb"><i style="width:${a.pct}%"></i></span>`:""}</span><span><span class="bd ${bdc(a.status)}">${esc(a.status)}</span></span><span>${tgl(a.tanggal)}</span></div>`).join("");
+  $("#iNote").innerHTML=upd?"<b>Catatan:</b> Iuran yang dicicil tetap tercatat sebesar target, dengan rincian terbayar dan sisanya. Ketuk baris untuk melihat riwayat. Status diperbarui otomatis oleh bot · terakhir "+esc(upd)+".":"<b>Catatan:</b> Status iuran belum berhasil dimuat. Muat ulang halaman sebentar lagi.";
+  const cur=nm.value;
+  nm.innerHTML='<option value="">Pilih nama...</option>'+A.map((a,i)=>`<option value="${i}" ${a.status==="Lunas"?"disabled":""}>${esc(a.nama)}${a.status==="Lunas"?" (sudah lunas)":a.status==="Dicicil"?" (sisa "+rp(a.sisa)+")":""}</option>`).join("");
+  nm.value=A[cur]&&A[cur].status!=="Lunas"?cur:"";
+  drawNb();chk();
+}
+
+function detail(i){
+  const a=A[i];
+  const rw=a.bayar.length?`<ol style="padding-left:20px;margin:8px 0;color:var(--mu)">${a.bayar.map(p=>`<li>${tgl(p.tanggal)} · <b style="color:var(--tx)">${rp(p.jumlah)}</b>${p.via==="tunai"?" (tunai)":""}</li>`).join("")}</ol>`:'<p style="color:var(--mu);margin:8px 0">Belum ada pembayaran.</p>';
+  modal(`<div class="av" style="margin-bottom:12px">${esc(ini(a.nama))}</div><h3>${esc(a.nama)}</h3><p style="color:var(--mu)">Jobdesk: ${esc(a.jobdesk)}</p>
+  <p style="margin-top:12px">Iuran <b>${rp(a.target)}</b> <span class="bd ${bdc(a.status)}">${esc(a.status)}</span></p>
+  <div class="bar"><i style="width:${a.pct}%"></i></div>
+  <p class="hint" style="margin:8px 0 12px">Terbayar ${rp(a.terbayar)} · Sisa ${rp(a.sisa)}</p>
+  <b style="font-size:.9rem">Riwayat pembayaran</b>${rw}`);
+}
+const openD=e=>{const b=e.target.closest("[data-i]");if(b)detail(+b.dataset.i)};
+$("#mem").onclick=openD;$("#iBox").onclick=openD;
+$("#iBox").onkeydown=e=>{if(e.key==="Enter")openD(e)};
+$("#fil").onchange=e=>{filt=e.target.value;renderAll()};
+
+/* bayar: nama -> nominal -> WhatsApp */
+$("#minTxt").textContent=rp(MIN);$("#waitTxt").textContent=P.waitText||"10 menit hingga 1 jam";
+if(P.botWhatsapp)$("#botTxt").textContent="Bot iuran aktif di WhatsApp +"+P.botWhatsapp;
+else $("#botTxt").innerHTML='<span class="err">Nomor bot belum diisi (DATA.pembayaran.botWhatsapp)</span>';
+const sel=()=>A[nm.value];
+const nominal=()=>pick==="manual"?(parseInt(manIn.value.replace(/\D/g,""),10)||0):(typeof pick==="number"?pick:0);
+function drawNb(){
+  const a=sel(),sisa=a?a.sisa:0;
+  const it=NOM.map(n=>({n,t:rp(n),s:"QRIS langsung"}));
+  if(a&&sisa>0&&!NOM.includes(sisa))it.push({n:sisa,t:rp(sisa),s:"Lunasi sisa"});
+  it.push({n:"manual",t:"Nominal lain",s:"min. "+rp(MIN)});
+  if(typeof pick==="number"&&(!a||pick>sisa))pick=null;
+  nbs.innerHTML=it.map(i=>`<button type="button" class="nb${pick===i.n?" on":""}" data-n="${i.n}" ${!a||(i.n==="manual"?sisa<=0:i.n>sisa)?"disabled":""}>${i.t}<small>${i.s}</small></button>`).join("");
+  manBox.hidden=pick!=="manual";
+  $("#sisaTxt").textContent=a?`Iuran ${rp(a.target)} · terbayar ${rp(a.terbayar)} · sisa ${rp(a.sisa)}`:"";
+}
+nbs.onclick=e=>{const b=e.target.closest(".nb");if(!b||b.disabled)return;pick=b.dataset.n==="manual"?"manual":+b.dataset.n;drawNb();chk();if(pick==="manual")manIn.focus()};
+manIn.oninput=()=>{const v=manIn.value.replace(/\D/g,"");manIn.value=v?(+v).toLocaleString("id-ID"):"";chk()};
+const pesan=(a,n)=>`IURAN XI DPIB\nNama: ${a.nama}\nNominal: ${rp(n)}\nJenis: ${pick!=="manual"&&NOM.includes(n)?"Pilihan":"Manual"}`;
+let msg="";
+function chk(){
+  const a=sel(),n=nominal();let ok=false,h="Pilih nama dan nominal dulu.",bad=false;
+  prev.hidden=true;cp.hidden=true;
+  if(a&&n){
+    if(n>a.sisa){h="Nominal melebihi sisa iuran ("+rp(a.sisa)+").";bad=true}
+    else if(n<Math.min(MIN,a.sisa)){h="Minimal pembayaran "+rp(MIN)+".";bad=true}
+    else if(!P.botWhatsapp){h="Nomor bot belum diisi oleh admin website.";bad=true}
+    else{
+      ok=true;msg=pesan(a,n);prev.textContent=msg;prev.hidden=false;cp.hidden=false;
+      h=pick!=="manual"&&NOM.includes(n)?"Bot akan mengirim QRIS "+rp(n)+" langsung. Setelah bayar, kirim screenshot bukti di chat yang sama.":"Untuk nominal ini QRIS dibuat admin dulu, tunggu "+(P.waitText||"10 menit hingga 1 jam")+". Bot akan mengirimnya ke chat kamu.";
+    }
+  }
+  pB.disabled=!ok;hintP.textContent=h;hintP.classList.toggle("err",bad);
+}
+nm.onchange=()=>{drawNb();chk()};
+pB.onclick=()=>{if(pB.disabled)return;window.open("https://wa.me/"+P.botWhatsapp+"?text="+encodeURIComponent(msg),"_blank","noopener")};
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast("Pesan disalin. Tempel di chat bot.")}catch(e){toast("Gagal menyalin. Salin manual dari kotak di atas.")}};
+
+/* sinkron status terbaru (dibaca dari status.json yang diperbarui bot) */
+async function sync(){
+  const t="?t="+Date.now(),urls=[];
+  if(P.repo)urls.push(`https://raw.githubusercontent.com/${P.repo}/${P.branch||"main"}/${P.statusFile}${t}`);
+  urls.push(P.statusFile+t);
+  for(const u of urls){
+    try{
+      const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;
+      const d=await r.json();S={};
+      (d.anggota||[]).forEach(x=>{S[key(x.nama)]={iuran:x.iuran,bayar:x.bayar||[]}});
+      upd=d.diperbarui?new Date(d.diperbarui).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+      return true;
+    }catch(e){}
+  }
+  return false;
+}
+renderAll();
+sync().then(ok=>{renderAll();if(!ok)toast("Status terbaru belum bisa dimuat")});
+setInterval(()=>{if(!document.hidden)sync().then(ok=>ok&&renderAll())},60000);
+</script>
+</body>
+</html>
