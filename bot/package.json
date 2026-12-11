@@ -1,0 +1,17 @@
+{
+  "name": "mandor-kas-bot",
+  "version": "1.0.0",
+  "description": "Bot WhatsApp iuran kelas XI DPIB (Mandor Kas)",
+  "main": "index.js",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test/selftest.js",
+    "export": "node tools/state.js export"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.9",
+    "pino": "^9.0.0"
+  }
+}
